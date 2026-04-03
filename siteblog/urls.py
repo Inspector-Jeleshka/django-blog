@@ -20,7 +20,7 @@ from siteblog.views import page_not_found
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('blog/', include('blog.urls')),
+    path('', include('blog.urls')),
     path('gallery/', include('gallery.urls')),
 ]
 
