@@ -1,10 +1,14 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>Категории</title>
-</head>
-<body>
-<h1>Список категорий постов</h1>
-</body>
-</html>
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>{{ title }}</h1>
+<p class="lead">На этой странице показаны основные разделы универсального блога.</p>
+
+<div class="category-grid">
+    {% for category in categories %}
+        <a class="category-card" href="{% url 'category' category.slug %}">
+            {{ category.title }}
+        </a>
+    {% endfor %}
+</div>
+{% endblock %}

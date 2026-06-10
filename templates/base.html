@@ -1,0 +1,40 @@
+{% load static %}
+{% load blog_tags %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title|default:"Блог" }}</title>
+    <link rel="stylesheet" href="{% static 'blog/css/styles.css' %}">
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="logo" href="{% url 'home' %}">Django Blog</a>
+        <nav class="top-menu">
+            {% for item in menu %}
+                <a href="{% url item.url_name %}">{{ item.title }}</a>
+            {% endfor %}
+        </nav>
+    </div>
+</header>
+
+<main class="container layout">
+    <aside class="sidebar">
+        <h2>Рубрики</h2>
+        {% show_categories cat_selected %}
+    </aside>
+
+    <section class="content">
+        {% block content %}{% endblock %}
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <p>© 2026 Универсальный блог. Учебный проект на Django.</p>
+    </div>
+</footer>
+</body>
+</html>

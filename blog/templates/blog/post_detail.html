@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+  <article class="post-detail">
+    <p class="post-meta">
+      <span>{{ post.category|default:"Без категории" }}</span>
+      <span>{{ post.created_at }}</span>
+    </p>
+    <h1>{{ post.title }}</h1>
+    <div class="post-content">{{ post.content|linebreaks }}</div>
+    <p>
+      <a class="read-more" href="{% url 'category' post.category_slug %}">Другие записи этой категории</a>
+    </p>
+  </article>
+{% endblock %}

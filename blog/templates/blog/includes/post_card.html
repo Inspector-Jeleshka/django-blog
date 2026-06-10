@@ -1,0 +1,9 @@
+<article class="post-card">
+    <div class="post-meta">
+        <span>{{ post.category|default:"Без категории" }}</span>
+        <span>{{ post.created_at }}</span>
+    </div>
+    <h2>{{ post.title|capfirst }}</h2>
+    <p>{{ post.content|linebreaks|truncatewords:35 }}</p>
+    <a class="read-more" href="{% url 'post' post.slug %}">Читать полностью</a>
+</article>

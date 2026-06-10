@@ -1,0 +1,15 @@
+<ul class="category-list">
+    {% if cat_selected is None %}
+        <li class="selected">Все записи</li>
+    {% else %}
+        <li><a href="{% url 'home' %}">Все записи</a></li>
+    {% endif %}
+
+    {% for category in categories %}
+        {% if category.slug == cat_selected %}
+            <li class="selected">{{ category.title }}</li>
+        {% else %}
+            <li><a href="{% url 'category' category.slug %}">{{ category.title }}</a></li>
+        {% endif %}
+    {% endfor %}
+</ul>
