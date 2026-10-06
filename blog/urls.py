@@ -1,4 +1,5 @@
 from django.urls import path, register_converter
+
 from blog import views
 from blog.FourDigitYear import FourDigitYearConverter
 

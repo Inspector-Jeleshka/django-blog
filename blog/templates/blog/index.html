@@ -1,13 +1,15 @@
 {% extends 'base.html' %}
 {% load blog_tags %}
+
 {% block content %}
-  <h1>{{ title|capfirst }}</h1>
-  <p class="lead">В ленте опубликовано записей: {% posts_count posts %}.</p>
-  {% for post in posts %}
+<h1>{{ title|capfirst }}</h1>
+<p class="lead">В ленте опубликовано записей: {% posts_count posts %}.</p>
+
+{% for post in posts %}
     {% include 'blog/includes/post_card.html' %}
-  {% empty %}
+{% empty %}
     <div class="empty-message">
-      <p>В этой категории пока нет опубликованных записей.</p>
+        <p>В этой категории пока нет опубликованных записей.</p>
     </div>
-  {% endfor %}
+{% endfor %}
 {% endblock %}

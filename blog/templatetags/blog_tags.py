@@ -1,6 +1,6 @@
 from django import template
 
-from blog.views import categories_db
+from blog.models import Post
 
 register = template.Library()
 
@@ -13,8 +13,17 @@ def posts_count(posts):
 
 @register.inclusion_tag("blog/includes/categories_list.html")
 def show_categories(cat_selected=None):
-    """Выводит список категорий блога и подсвечивает выбранную категорию."""
+    """Выводит категории опубликованных записей из базы данных."""
+    rows = (
+        Post.published.order_by("category", "category_slug")
+        .values("category", "category_slug")
+        .distinct()
+    )
+    categories = [
+        {"title": row["category"], "slug": row["category_slug"]}
+        for row in rows
+    ]
     return {
-        "categories": categories_db,
+        "categories": categories,
         "cat_selected": cat_selected,
     }

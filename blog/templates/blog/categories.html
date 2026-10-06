@@ -2,13 +2,15 @@
 
 {% block content %}
 <h1>{{ title }}</h1>
-<p class="lead">На этой странице показаны основные разделы универсального блога.</p>
+<p class="lead">Категории формируются по опубликованным записям из базы данных.</p>
 
 <div class="category-grid">
     {% for category in categories %}
         <a class="category-card" href="{% url 'category' category.slug %}">
             {{ category.title }}
         </a>
+    {% empty %}
+        <p>Категорий пока нет. Сначала добавьте записи в БД.</p>
     {% endfor %}
 </div>
 {% endblock %}

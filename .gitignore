@@ -1,7 +1,9 @@
 *.pyc
 *.sqlite3
+__pycache__/
 
 venv/
+.venv/
 
 .vscode/
 .idea/
